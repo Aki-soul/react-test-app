@@ -1,0 +1,32 @@
+button{
+    background-color: #4CAF50; /* Зеленый */
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 1px solid transparent; /* Изначально без границы */
+}
+button:hover {
+    background-color: #45a049; /* Темно-зеленый при наведении */
+    border: 1px solid #ffffff; /* Добавляем границу при наведении */
+}
+button.active {
+    background-color: #ffffff; /* Еще темнее при нажатии */
+    border: 1px solid #ffffff; /* Добавляем границу при нажатии */
+    color: #000000; /* Цвет текста при нажатии */
+}
+#Actions {
+    margin-top: 20px;
+}
+#Actions button {
+    margin-right: 10px; /* Отступ между кнопками */
+}
+#Actions button:last-child {
+    margin-right: 0; /* Убираем отступ у последней кнопки */
+}
