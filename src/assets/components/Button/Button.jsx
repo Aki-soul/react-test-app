@@ -1,5 +1,5 @@
 import './Button.css'
 
-export default function Button({ children, onClick, status }) {
-    return <button onClick={onClick} onDoubleClick={() => console.log("dbl")}>{children}</button>
+export default function Button({ children, onClick, isActive }) {
+    return <button className={isActive ? 'button active' : 'button'} onClick={onClick} onDoubleClick={() => console.log("dbl")}>{children}</button>
 }

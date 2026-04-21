@@ -17,17 +17,23 @@ export const steps = [
   }
 ];
 
-export const actions = [
-  {
-    action: 'buy',
-    description: "Вы выбрали покупку"
-  },
-  {
-    action: 'consultation',
-    description: "Вы выбрали консультацию"
-  },
-  {
-    action: 'review',
-    description: "Вы выбрали отзыв"
-  }
-]
+// export const actions = [
+//   {
+//     action: 'buy',
+//     description: "Вы выбрали покупку"
+//   },
+//   {
+//     action: 'consultation',
+//     description: "Вы выбрали консультацию"
+//   },
+//   {
+//     action: 'review',
+//     description: "Вы выбрали отзыв"
+//   }
+// ]
+
+export const actionDescriptions = {
+  buy: "Вы выбрали покупку. Спасибо за ваш выбор!",
+  consultation: "Вы выбрали консультацию. Наш менеджер свяжется с вами в ближайшее время.",
+  review: "Вы выбрали отзыв. Благодарим вас за обратную связь!",
+}
