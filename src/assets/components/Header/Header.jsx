@@ -7,7 +7,6 @@ export default function Header(){
 
     setInterval( () => {
         setTime(new Date().toLocaleTimeString())
-        console.log('tick')
     }, 1000)
 
     return (

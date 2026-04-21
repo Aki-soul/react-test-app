@@ -13,12 +13,13 @@ export default function Main(){
       <>
         <section id='StepList'>
           <h3>Этапы работ по проекту</h3>
-
           <ul>
-            <StepsList title={steps[0].title} description={steps[0].description}/>
+            {/* <StepsList title={steps[0].title} description={steps[0].description}/>
             <StepsList { ...steps[1]} />
             <StepsList { ...steps[2]} />
-            <StepsList { ...steps[3]} />
+            <StepsList { ...steps[3]} /> */}
+
+            {steps.map(step => <StepsList key={step.id} {...step} />)}
           </ul>
         </section>
         <section id='Actions'>
