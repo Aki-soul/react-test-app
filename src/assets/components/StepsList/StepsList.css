@@ -1,8 +1,5 @@
 #StepList{
-
-}
-#StepList h3{
-
+    min-height: 60vh;
 }
 #StepList ul{
     list-style: none;
@@ -14,5 +11,4 @@
     text-align: left;
     padding: 16px 20px;
 }
-#StepList ul li p{}
 #StepList ul li p strong{margin-right: 8px;}

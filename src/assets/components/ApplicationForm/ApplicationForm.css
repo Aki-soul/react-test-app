@@ -1,0 +1,29 @@
+#ApplicationForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 50vh;
+}
+#ApplicationForm h2{
+    font-size: 24px;
+    color: #333;
+}
+#ApplicationForm form{
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    gap: 15px;
+}
+#ApplicationForm label{
+    text-align: left;
+    color: #555;
+    margin-bottom: -10px;
+}
+#ApplicationForm input, #ApplicationForm textarea{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}

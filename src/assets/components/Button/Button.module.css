@@ -21,12 +21,10 @@ button.active {
     border: 1px solid #ffffff; /* Добавляем границу при нажатии */
     color: #000000; /* Цвет текста при нажатии */
 }
-#Actions {
-    margin-top: 20px;
-}
-#Actions button {
-    margin-right: 10px; /* Отступ между кнопками */
-}
-#Actions button:last-child {
-    margin-right: 0; /* Убираем отступ у последней кнопки */
+button:disabled {
+    background-color: #cccccc; /* Серый цвет для отключенной кнопки */
+    border: 1px solid #999999; /* Граница для отключенной кнопки */
+    color: #666666; /* Цвет текста для отключенной кнопки */
+    opacity: 0.6; /* Полупрозрачность для отключенной кнопки */
+    cursor: not-allowed; /* Курсор "запрещено" для отключенной кнопки */
 }

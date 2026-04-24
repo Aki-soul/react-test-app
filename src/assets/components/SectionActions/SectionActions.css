@@ -1,0 +1,9 @@
+#Actions {
+    margin-top: 20px;
+}
+#Actions button {
+    margin-right: 10px; /* Отступ между кнопками */
+}
+#Actions button:last-child {
+    margin-right: 0; /* Убираем отступ у последней кнопки */
+}
