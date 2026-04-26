@@ -1,43 +1,74 @@
 import './ApplicationForm.css'
-import { useState } from 'react'
+import { useState , useRef } from 'react'
+import Button from "../Button/Button"
+
+
+
+function StateVsRef() {
+
+    const input = useRef()
+    const [show, setShow] = useState(false)
+
+    function handleKeyDown(event){
+        if(event.key === "Enter"){
+            setShow(true)
+        }
+    }
+    
+    return (
+        <div>
+            <h3>Input value : {show && input.current.value}</h3>
+            <input ref={input} type="text" style={{width: "300px"}} onKeyDown={handleKeyDown} />
+        </div>
+    )
+}
+
+
 
 export default function ApplicationForm() {
 
-    const [name, setName] = useState('')
-    const [telephone, setTelephone] = useState('')
-    const [text, setText] = useState('')
-    const [nameHasError, setNameHasError] = useState(false)
-    const [telephoneHasError, setTelephoneHasError] = useState(false)
-    const [textHasError, setTextHasError] = useState(false)
+    const [form, setForm] = useState(
+        {
+            name: '',
+            telephone: '',
+            text: '',
+            nameHasError: false,
+            telHasError: false,
+        }
+    )
+
+    function handleSubmit(event) {
+        event.preventDefault()
+        console.log(event)
+    }
+
+    function handleNameChange(event) {
+        setForm( (prev) =>
+            ({   
+                ...prev,
+                name: event.target.value,
+                nameHasError: event.target.value.trim() === ""
+            })
+        )
+    }
     
-
-    function handleSubmit(e) {
-        e.preventDefault()
-        console.log('Заявка отправлена:', { name, telephone, text })
-        setName('')
-        setTelephone('')
-        setText('')
+    function handleTelChange(event) {
+        setForm( (prev) =>
+            ({   
+                ...prev,
+                telephone: event.target.value,
+                telHasError: event.target.value.trim() === ""
+            })
+        )
     }
 
-    function handleNameChange(e) {
-        setName(e.target.value)
-        if (e.target.value.trim() === '' || e.target.value.length < 2) {
-            setNameHasError(true)
-        }else {
-            setNameHasError(false)
-        }
-    }
-    function handleTelephoneChange(e) {
-        setTelephone(e.target.value)
-        const phoneRegex = /^\+?\d{10,15}$/
-        if (!phoneRegex.test(e.target.value)) {
-            setTelephoneHasError(true)
-        }else {
-            setTelephoneHasError(false)
-        }
-    }
-    function handleTextChange(e) {
-        setText(e.target.value)
+    function handleTextChange(event) {
+        setForm( (prev) =>
+            ({   
+                ...prev,
+                text: event.target.value,
+            })
+        )
     }
 
 
@@ -46,16 +77,18 @@ export default function ApplicationForm() {
             <h2>Заявка</h2>
             <form action="#" onSubmit={handleSubmit}>
                 <label htmlFor="name">Имя</label>
-                <input type="text" id="name" name="name" placeholder="Введите ваше имя" required value={name} onChange={handleNameChange} style={{ border: nameHasError ? '1px solid red' : null }} />
+                <input type="text" id="name" name="name" placeholder="Введите ваше имя" required value={form.name} onChange={handleNameChange} style={{ border: form.nameHasError ? '1px solid red' : null }} />
 
                 <label htmlFor="telephone">Телефон</label>
-                <input type="tel" id="telephone" name="telephone" placeholder="Введите ваш телефон" required value={telephone} onChange={handleTelephoneChange} style={{ border: telephoneHasError ? '1px solid red' : null }} />
+                <input type="tel" id="telephone" name="telephone" placeholder="Введите ваш телефон" required value={form.telephone} onChange={handleTelChange} style={{ border: form.telHasError ? '1px solid red' : null }} />
 
                 <label htmlFor="text">Комментарий</label>
-                <textarea id="text" name="text" placeholder="Введите ваш комментарий" required value={text} onChange={handleTextChange} style={{ border: textHasError ? '1px solid red' : null }}></textarea>
+                <textarea id="text" name="text" placeholder="Введите ваш комментарий" value={form.text} onChange={handleTextChange}></textarea>
 
-                <button type="submit" disabled={nameHasError || telephoneHasError || textHasError}>Отправить</button>
+                <Button type="submit" disabled={form.nameHasError || form.telHasError} isActive={!form.nameHasError || !form.telHasError}>Отправить</Button>
             </form>
+
+            <StateVsRef />
         </section>
     )
 }
