@@ -50,6 +50,19 @@ body {
   margin: 0;
 }
 
+#modal{
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;  /* ← Не блокирует клики когда закрыто */
+}
+#modal dialog[open] {
+  pointer-events: all;   /* ← Включаем клики на открытый диалог */
+}
+
 #root {
   width: 100%;
   max-width: 100%;

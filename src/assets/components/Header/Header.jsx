@@ -1,6 +1,6 @@
 import './Header.css'
 import appLogo from '/icons_logo.svg'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import styled from 'styled-components'
 
 const StyledHeader = styled.header`
@@ -14,9 +14,13 @@ const StyledHeader = styled.header`
 export default function Header(){
     const [time, setTime] = useState(new Date().toLocaleTimeString())
 
-    setInterval( () => {
-        setTime(new Date().toLocaleTimeString())
-    }, 1000)
+    useEffect(() => {
+        const interval =  setInterval(() => {
+            setTime(new Date().toLocaleTimeString())
+        }, 1000) 
+
+        return () => clearInterval(interval)
+    }, [])
 
     return (
         <StyledHeader>

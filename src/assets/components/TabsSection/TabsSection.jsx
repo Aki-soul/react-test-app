@@ -9,6 +9,7 @@ export default function TabsSection( {active, onChange} ) {
             <div className="tabs">
                 <Button isActive={active === "home"} onClick={() => onChange('home')}>Главная</Button>
                 <Button isActive={active === "applicationForm"} onClick={() => onChange('applicationForm')}>Заявка</Button>
+                <Button isActive={active === "effects"} onClick={() => onChange('effects')}>Эффекты</Button>
             </div>
         </section>
     )

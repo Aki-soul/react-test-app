@@ -1,0 +1,8 @@
+#Effect{
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+}
+.li{
+    text-align: left;
+}
