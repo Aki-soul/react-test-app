@@ -1,8 +1,17 @@
-#Effect{
+#SectionEffect{
     min-height: 50vh;
     display: flex;
     flex-direction: column;
 }
 .li{
     text-align: left;
+}
+.search{
+    width: 300px;
+    height: auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-top: 50px;
 }

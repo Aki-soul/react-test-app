@@ -5,18 +5,27 @@ import { useState, useEffect, useCallback } from 'react'
 import useInput from '../../hooks/useInput'
 
 export default function SectionEffect(){
-
+    const input = useInput()
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [loading, setLoading] = useState(false)
     const [users, setUsers] = useState([])
 
     const fetchUsers = useCallback(async () => {
-        setLoading(true)
-        const response = await fetch("https://jsonplaceholder.typicode.com/users")
-        const users = await response.json()
-        setUsers(users)
-        setLoading(false)
-    }, [])
+    try {
+        setLoading(true);
+        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const users = await response.json();
+        setUsers(users);
+    } catch (error) {
+        console.error("Ошибка при загрузке:", error);
+    } finally {
+        setLoading(false);
+    }
+    }, []);
+
 
     useEffect(() => {
         fetchUsers()
@@ -24,7 +33,7 @@ export default function SectionEffect(){
 
 
     return (
-        <section id="Effect">
+        <section id={classe.SectionEffect}>
             <h3>Effect section</h3>
             <Button onClick={() => setIsModalOpen(true)}>Открыть информацию</Button>
             <div className="modal">
@@ -37,10 +46,11 @@ export default function SectionEffect(){
 
             {loading ? <p>Loading...</p> :
             <>      
-                <input type="text" className='search' { ...useInput } />
+                <input type="text" className={classe.search} { ...input } />
                 <ul>
-                    {users
-                    .filter(user => user.name.toLowerCase().includes(useInput.value.toLowerCase()))
+                    {users.filter(user => {
+                        user.name.toLowerCase().includes(input.value.toLowerCase())
+                    })
                     .map(user => 
                     <li key={user.id} className={`${classe.li}`}>{user.name}</li>
                     )}
