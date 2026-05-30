@@ -1,16 +1,56 @@
-# React + Vite
+# React Demo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Пример приложения на React + Vite, созданного как демонстрационный проект для GitHub Pages и личного портфолио.
 
-Currently, two official plugins are available:
+## О проекте
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Это компактный демонстрационный SPA с современной структурой компонентов, пользовательской навигацией и небольшим интерактивным интерфейсом. Тема проекта — "Delta Development" и дизайн интерьера. Приложение показывает практическое использование React hooks, компонентных стилей и асинхронного получения данных.
 
-## React Compiler
+## Что использовано
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 4/5 (сборка и dev-сервер)
+- `styled-components` для стилизации заголовка
+- CSS и CSS-модули для оформления компонентов
+- ESLint с плагинами для React и хуков
+- `useState`, `useEffect`, `useRef`, `useCallback`
+- кастомный хук `useInput`
+- асинхронный запрос к `jsonplaceholder.typicode.com`
 
-## Expanding the ESLint configuration
+## Основные возможности
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `Header` с живыми часами на `useEffect`
+- `TabsSection` для управления тремя вкладками:
+  - `Главная` — базовый контент и действия
+  - `Заявка` — форма с валидацией и примером `useRef`
+  - `Эффекты` — модальное окно и загрузка списка пользователей
+- `ApplicationForm` с контролируемыми полями и динамической проверкой
+- `SectionEffect` с fetch-запросом, модальным окном и поиском по списку
+- Чистая компонентная архитектура: Header, Main, SectionIntro, TabsSection, ApplicationForm, SectionEffect, Modal, Button и др.
+
+## Структура папок
+
+- `src/` — исходный код React-приложения
+- `src/assets/components/` — React-компоненты
+- `src/assets/components/ApplicationForm/` — форма с полями и валидацией
+- `src/assets/components/SectionEffect/` — эффектный блок с fetch и модальным окном
+- `src/assets/hooks/useInput.js` — кастомный хук для управления вводом
+
+## Запуск проекта
+
+```bash
+npm install
+npm run dev
+```
+
+Откройте `http://localhost:5173` в браузере.
+
+## Сборка
+
+```bash
+npm run build
+```
+
+## Примечания
+
+Это учебный проект, демонстрирующий работу с React-хуками, управлением состояния и модульной структурой компонентов. Подходит для публикации на GitHub Pages как пример портфолио.
